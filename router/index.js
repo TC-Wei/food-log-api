@@ -8,10 +8,10 @@ const foods = [
 router.post("/", (req, res) => {
   const { date, name, meal } = req.body;
   if (!name) {
-    return res.status(400).send({ message: "找不到名字" });
+    return res.status(400).json({ message: "找不到名字" });
   }
   const newFood = {
-    id: foods.length + 1,
+    id: Date.now(),
     date: date,
     name: name,
     meal: meal,
