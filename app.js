@@ -1,7 +1,10 @@
 import foodsRouter from "./router/index.js";
 import express from "express";
+import cors from "cors";
 const app = express();
 const jsonFood = express.json();
+
+app.use(cors());
 
 app.use("/", jsonFood);
 app.use("/foods", foodsRouter);

@@ -30,6 +30,7 @@ router.delete("/:id", function (req, res) {
 });
 
 router.get("/", function (req, res) {
+  console.log("收到GET");
   res.json(foods);
 });
 
