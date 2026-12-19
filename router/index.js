@@ -1,6 +1,7 @@
 import express from "express";
 const router = express.Router();
-
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync("foods.db");
 const foods = [
   { id: 1, date: "2026-10-10", name: "蛋餅", meal: "早餐" },
   { id: 2, date: "2026-10-10", name: "拉麵", meal: "晚餐" },
@@ -30,8 +31,9 @@ router.delete("/:id", function (req, res) {
 });
 
 router.get("/", function (req, res) {
+  const rows = db.prepare("SELECT * FROM foods").all();
   console.log("收到GET");
-  res.json(foods);
+  res.json(rows);
 });
 
 export default router;
