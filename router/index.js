@@ -6,18 +6,22 @@ const foods = [
   { id: 1, date: "2026-10-10", name: "蛋餅", meal: "早餐" },
   { id: 2, date: "2026-10-10", name: "拉麵", meal: "晚餐" },
 ];
+
 router.post("/", (req, res) => {
   const { date, name, meal } = req.body;
   if (!name) {
     return res.status(400).json({ message: "找不到名字" });
   }
+  const result = db
+    .prepare("INSERT INTO foods (date,name,meal) VALUES (?,?,?)")
+    .run(date, name, meal);
   const newFood = {
-    id: Date.now(),
+    id: result.lastInsertRowid,
     date: date,
     name: name,
     meal: meal,
   };
-  foods.push(newFood);
+  console.log(result);
   res.status(201).json(newFood);
 });
 router.delete("/:id", function (req, res) {
