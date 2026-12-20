@@ -27,6 +27,10 @@ router.delete("/:id", function (req, res) {
   }
   res.status(200).json({ message: "已刪除" });
 });
+router.delete("/", function (req, res) {
+  const result = db.prepare("DELETE FROM foods").run();
+  res.status(200).json({ message: "已刪除全部" });
+});
 
 router.get("/", function (req, res) {
   const rows = db.prepare("SELECT * FROM foods").all();
