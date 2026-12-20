@@ -2,10 +2,6 @@ import express from "express";
 const router = express.Router();
 import { DatabaseSync } from "node:sqlite";
 const db = new DatabaseSync("foods.db");
-const foods = [
-  { id: 1, date: "2026-10-10", name: "蛋餅", meal: "早餐" },
-  { id: 2, date: "2026-10-10", name: "拉麵", meal: "晚餐" },
-];
 
 router.post("/", (req, res) => {
   const { date, name, meal } = req.body;
@@ -21,16 +17,14 @@ router.post("/", (req, res) => {
     name: name,
     meal: meal,
   };
-  console.log(result);
   res.status(201).json(newFood);
 });
 router.delete("/:id", function (req, res) {
   const id = Number(req.params.id);
-  const index = foods.findIndex((item) => item.id === id);
-  if (index === -1) {
+  const result = db.prepare("DELETE FROM foods WHERE id = ?").run(id);
+  if (result.changes === 0) {
     return res.status(404).json({ message: "查無此id" });
   }
-  foods.splice(index, 1);
   res.status(200).json({ message: "已刪除" });
 });
 
